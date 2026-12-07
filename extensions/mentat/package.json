@@ -1,0 +1,162 @@
+{
+	"$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+	"name": "mentat",
+	"title": "Mentat",
+	"description": "Control the Mentat desktop voice copilot: listening, meeting mode, screen history, the assistant and questions",
+	"categories": [],
+	"license": "MIT",
+	"author": "prdlk",
+	"contributors": [],
+	"pastContributors": [],
+	"icon": "extension_icon.png",
+	"keywords": [
+		"voice",
+		"assistant",
+		"meeting",
+		"copilot"
+	],
+	"platforms": [
+		"Linux"
+	],
+	"commands": [
+		{
+			"name": "mentat",
+			"title": "Mentat",
+			"description": "Show Mentat's status and switch listening, meeting mode and history recording, trigger the assistant, ask a question or dismiss the sidebar",
+			"mode": "view",
+			"keywords": [
+				"status",
+				"voice",
+				"copilot"
+			]
+		},
+		{
+			"name": "ask-mentat",
+			"title": "Ask Mentat",
+			"description": "Ask Mentat a question and read the answer as it streams in",
+			"mode": "view",
+			"keywords": [
+				"query",
+				"question"
+			],
+			"arguments": [
+				{
+					"name": "question",
+					"type": "text",
+					"placeholder": "Question",
+					"required": false
+				}
+			]
+		},
+		{
+			"name": "trigger-assistant",
+			"title": "Trigger Mentat Assistant",
+			"description": "Start listening for a request as if you said the wake word, or cancel the running one",
+			"mode": "no-view",
+			"keywords": [
+				"wake",
+				"listen",
+				"talk"
+			]
+		},
+		{
+			"name": "toggle-listening",
+			"title": "Toggle Mentat Listening",
+			"description": "Pause or resume Mentat's microphone and system audio",
+			"mode": "no-view",
+			"keywords": [
+				"pause",
+				"resume",
+				"mute"
+			]
+		},
+		{
+			"name": "toggle-meeting",
+			"title": "Toggle Mentat Meeting Mode",
+			"description": "Switch meeting mode on or off: system audio feeds the Q&A sidebar and the wake word is disarmed",
+			"mode": "no-view",
+			"keywords": [
+				"meeting",
+				"sidebar"
+			]
+		},
+		{
+			"name": "toggle-history",
+			"title": "Toggle Mentat History Recording",
+			"description": "Switch screen history recording on or off",
+			"mode": "no-view",
+			"keywords": [
+				"history",
+				"screen",
+				"screenshots"
+			]
+		},
+		{
+			"name": "dismiss-sidebar",
+			"title": "Dismiss Mentat Sidebar",
+			"description": "Hide the Mentat sidebar panel",
+			"mode": "no-view",
+			"keywords": [
+				"hide",
+				"sidebar",
+				"close"
+			]
+		},
+		{
+			"name": "start-mentat",
+			"title": "Start Mentat",
+			"description": "Start the Mentat service, or build and install Mentat from its source checkout when it is not installed",
+			"mode": "no-view",
+			"keywords": [
+				"install",
+				"service",
+				"daemon"
+			]
+		}
+	],
+	"preferences": [
+		{
+			"name": "checkout",
+			"title": "Mentat Source Checkout",
+			"description": "Directory of the Mentat repository; Start Mentat runs its packaging/install.sh when Mentat is not installed",
+			"type": "directory",
+			"required": false
+		},
+		{
+			"name": "extra-path",
+			"title": "Additional PATH",
+			"description": "Colon-separated directories searched for the mentat CLI",
+			"type": "textfield",
+			"required": false
+		},
+		{
+			"name": "show-in-sidebar",
+			"title": "Sidebar",
+			"label": "Also show answers in the Mentat sidebar",
+			"description": "Pass --ui to mentat query (Ask Mentat) so the answer appears in the sidebar too",
+			"type": "checkbox",
+			"required": false,
+			"default": false
+		},
+		{
+			"name": "no-tools",
+			"title": "Tools",
+			"label": "Answer without local or MCP tools",
+			"description": "Pass --no-tools to mentat query (Ask Mentat) for faster answers that never call tools",
+			"type": "checkbox",
+			"required": false,
+			"default": false
+		}
+	],
+	"scripts": {
+		"build": "vici build",
+		"dev": "vici develop",
+		"lint": "vici lint",
+		"format": "biome format --write src",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@vicinae/api": "^0.30.0",
+		"@prdlk/vicinae-kit": "workspace:*"
+	}
+}
